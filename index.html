@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c29">
+  <meta name="description" content="Source industrial, agricultural, construction and specialised machinery through A4 Unique International in Lagos, Nigeria.">
+  <meta property="og:title" content="A4 Unique International | Machinery Sourcing">
+  <meta property="og:description" content="Machinery sourcing and procurement from China and international markets, based in Lagos, Nigeria.">
+  <title>A4 Unique International | Machinery Sourcing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101c29;
+      --navy-deep: #0a1420;
+      --gold: #c9a974;
+      --gold-light: #dfc79e;
+      --ink: #202a32;
+      --muted: #66717a;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --line: #e5e2dc;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--white); font: 15px/1.65 var(--sans); }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; color: #947a53; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { width: 28px; height: 1px; background: var(--gold); content: ""; }
+    .section-heading { max-width: 660px; margin: 0; color: var(--navy); font: 600 clamp(38px, 5vw, 58px)/.99 var(--serif); letter-spacing: -.025em; }
+    .section-intro { max-width: 570px; margin: 18px 0 0; color: var(--muted); }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 48px; }
+    .section-top .section-intro { max-width: 380px; margin: 0 0 4px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 11px; padding: 0 22px; border: 1px solid transparent; background: var(--gold); color: var(--navy-deep); font-size: 13px; font-weight: 700; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--gold-light); }
+    .button-dark { background: var(--navy); color: var(--white); }
+    .button-dark:hover { background: #1d3043; }
+    .button-outline { border-color: rgba(255,255,255,.55); background: transparent; color: var(--white); }
+    .button-outline:hover { border-color: var(--gold); background: rgba(255,255,255,.08); color: var(--white); }
+    .arrow { font-size: 17px; line-height: 1; }
+
+    .topbar { background: var(--navy); color: #eef0f2; font-size: 10px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+    .topbar-inner { display: flex; min-height: 34px; align-items: center; justify-content: space-between; }
+    .topbar p { margin: 0; }
+    .topbar a { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .02em; text-transform: none; }
+    .topbar a:hover { color: var(--gold-light); }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(16,28,41,.07); background: rgba(255,255,255,.97); backdrop-filter: blur(14px); }
+    .nav-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; }
+    .brand-mark { width: 43px; height: 43px; color: #a98d5d; }
+    .brand-name { display: flex; flex-direction: column; color: var(--navy); font-size: 12px; font-weight: 700; letter-spacing: .055em; line-height: 1.2; text-transform: uppercase; }
+    .brand-name span:last-child { margin-top: 3px; font-size: 9px; font-weight: 500; letter-spacing: .12em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-left: auto; }
+    .nav-links a { color: #434a50; font-size: 12px; font-weight: 500; transition: color .2s ease; }
+    .nav-links a:hover { color: #9c7a46; }
+    .nav-cta { min-height: 44px; padding-inline: 17px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); background: white; color: var(--navy); cursor: pointer; }
+    .menu-toggle svg { width: 20px; }
+
+    .hero { position: relative; display: flex; min-height: min(660px, calc(100svh - 110px)); align-items: center; overflow: hidden; background: var(--navy-deep); color: var(--white); }
+    .hero::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(7,16,27,.94) 0%, rgba(7,16,27,.82) 48%, rgba(7,16,27,.37) 100%), linear-gradient(0deg, rgba(7,16,27,.28), transparent 44%); content: ""; }
+    .hero-image { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-content { position: relative; z-index: 2; padding-block: 90px 102px; }
+    .hero .eyebrow { color: var(--gold-light); }
+    .hero h1 { max-width: 930px; margin: 0; font: 600 clamp(51px, 6.4vw, 78px)/.93 var(--serif); letter-spacing: -.035em; }
+    .hero h1 span { display: block; color: var(--gold-light); }
+    .hero-copy { max-width: 630px; margin: 24px 0 28px; color: rgba(255,255,255,.84); font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-location { display: flex; align-items: center; gap: 9px; margin: 25px 0 0; color: rgba(255,255,255,.77); font-size: 12px; }
+    .hero-location svg { flex: 0 0 auto; width: 16px; color: var(--gold-light); }
+    .hero-index { position: absolute; z-index: 2; right: 0; bottom: 30px; display: flex; align-items: center; gap: 16px; color: rgba(255,255,255,.75); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; writing-mode: vertical-rl; pointer-events: none; }
+    .hero-index::before { width: 1px; height: 45px; background: var(--gold); content: ""; }
+
+    .intro-section { padding-block: 105px; background: var(--paper); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9%; }
+    .intro-photo { position: relative; min-height: 435px; }
+    .intro-photo img { width: 100%; height: 435px; object-fit: cover; }
+    .photo-note { position: absolute; right: -24px; bottom: -24px; display: grid; width: 155px; height: 115px; place-content: center; padding: 18px; background: var(--navy); color: var(--white); text-align: center; }
+    .photo-note strong { color: var(--gold-light); font: 600 26px/1 var(--serif); }
+    .photo-note span { margin-top: 7px; font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+    .intro-copy .section-heading { font-size: clamp(40px, 5vw, 59px); }
+    .intro-copy p:not(.eyebrow) { margin: 19px 0 0; color: var(--muted); }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 25px; color: #80653f; font-size: 12px; font-weight: 700; }
+    .text-link:hover { color: var(--navy); }
+
+    .services-section { padding-block: 108px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .service-card { min-height: 218px; padding: 27px 28px 25px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
+    .service-card:hover { background: var(--paper); }
+    .service-no { color: #a58a61; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .service-card h3 { margin: 22px 0 8px; color: var(--navy); font: 600 25px/1.05 var(--serif); }
+    .service-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .service-card a { display: inline-block; margin-top: 16px; color: #80653f; font-size: 10px; font-weight: 700; }
+    .service-card a:hover { text-decoration: underline; }
+
+    .categories-section { padding-block: 104px; background: var(--navy); color: var(--white); }
+    .categories-section .section-heading { color: var(--white); }
+    .categories-section .eyebrow { color: var(--gold-light); }
+    .categories-section .section-intro { color: rgba(255,255,255,.68); }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .category-card { position: relative; min-height: 280px; overflow: hidden; background: #24303c; }
+    .category-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .category-card:hover img { transform: scale(1.05); }
+    .category-card::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,14,23,.9), rgba(6,14,23,.04) 76%); content: ""; }
+    .category-info { position: absolute; z-index: 1; right: 22px; bottom: 19px; left: 22px; }
+    .category-info span { color: var(--gold-light); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+    .category-info h3 { margin: 5px 0 0; font: 600 27px/1 var(--serif); }
+
+    .reasons-section { padding-block: 108px; background: var(--paper); }
+    .reasons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 27px; margin-top: 48px; }
+    .reason { padding-top: 17px; border-top: 1px solid #d5c6ad; }
+    .reason-number { color: #9b8058; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+    .reason h3 { margin: 18px 0 8px; color: var(--navy); font: 600 23px/1.05 var(--serif); }
+    .reason p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .process-section { padding-block: 105px; }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+    .process-step { position: relative; padding-top: 20px; border-top: 1px solid var(--line); }
+    .process-step::before { position: absolute; top: -3px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); content: ""; }
+    .process-step span { color: #9b8058; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .process-step h3 { margin: 17px 0 8px; color: var(--navy); font: 600 25px/1 var(--serif); }
+    .process-step p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .quote-section { padding-block: 96px; background: var(--navy-deep); color: var(--white); }
+    .quote-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 9%; align-items: start; }
+    .quote-section .section-heading { color: var(--white); }
+    .quote-section .eyebrow { color: var(--gold-light); }
+    .quote-copy > p:not(.eyebrow) { max-width: 390px; margin: 20px 0 0; color: rgba(255,255,255,.69); }
+    .phone-card { margin-top: 32px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.2); }
+    .phone-card span { display: block; color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .phone-card a { display: inline-block; margin-top: 7px; font: 600 29px/1 var(--serif); }
+    .form-card { padding: clamp(22px, 4vw, 38px); background: #fff; color: var(--ink); }
+    .form-card h3 { margin: 0; color: var(--navy); font: 600 30px/1 var(--serif); }
+    .form-card > p { margin: 8px 0 23px; color: var(--muted); font-size: 11px; }
+    .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-wide { grid-column: 1 / -1; }
+    .field label { color: #434a50; font-size: 10px; font-weight: 700; }
+    .field input, .field textarea, .field select { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #dededb; border-radius: 0; outline: none; background: #fff; color: var(--ink); font-size: 12px; }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: #9b8058; box-shadow: 0 0 0 2px rgba(201,169,116,.15); }
+    .quote-form .button { grid-column: 1 / -1; margin-top: 2px; cursor: pointer; }
+    .form-note { grid-column: 1 / -1; margin: -5px 0 0; color: var(--muted); font-size: 10px; text-align: center; }
+
+    .contact-section { padding-block: 95px; background: var(--paper); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: start; }
+    .contact-details { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 7px; }
+    .contact-item { padding-top: 16px; border-top: 1px solid #d8d3c9; }
+    .contact-item span { color: #947a53; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-item a, .contact-item address { display: block; margin-top: 8px; color: var(--navy); font-size: 13px; font-style: normal; font-weight: 600; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-whatsapp { grid-column: 1 / -1; margin-top: 3px; padding: 24px; background: var(--white); }
+    .contact-whatsapp h3 { margin: 0 0 5px; color: var(--navy); font: 600 26px/1 var(--serif); }
+    .contact-whatsapp p { margin: 0 0 15px; color: var(--muted); font-size: 12px; }
+
+    .site-footer { padding-block: 58px 22px; background: var(--navy-deep); color: rgba(255,255,255,.73); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr 1.3fr; gap: 36px; }
+    .site-footer .brand-name { color: var(--white); }
+    .site-footer .brand-mark { color: var(--gold-light); }
+    .footer-about p { max-width: 280px; margin: 17px 0 0; font-size: 11px; }
+    .footer-column h3 { margin: 3px 0 14px; color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-column a { display: block; width: fit-content; margin: 8px 0; font-size: 11px; }
+    .footer-column a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; margin-top: 48px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.14); font-size: 10px; }
+    .footer-bottom p { margin: 0; }
+    .back-top:hover { color: var(--gold-light); }
+
+    @media (max-width: 900px) {
+      .container { width: min(var(--content), calc(100% - 44px)); }
+      .nav-inner { gap: 18px; }
+      .nav-links { gap: 17px; }
+      .nav-links a { font-size: 11px; }
+      .nav-cta { padding-inline: 13px; font-size: 11px; }
+      .intro-grid, .quote-grid, .contact-grid { gap: 6%; }
+      .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+      .footer-column:last-child { grid-column: 2 / -1; }
+    }
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 72px; }
+      .container { width: calc(100% - 38px); }
+      .topbar-inner { min-height: 32px; }
+      .topbar { font-size: 8px; }
+      .topbar a { gap: 5px; font-size: 10px; }
+      .nav-inner { min-height: 68px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .menu-toggle { display: inline-flex; margin-left: auto; }
+      .nav-cta { display: none; }
+      .nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 19px 15px; border-top: 1px solid var(--line); background: #fff; box-shadow: 0 12px 18px rgba(16,28,41,.08); }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 11px 0; border-bottom: 1px solid #efeeeb; font-size: 13px; }
+      .hero { min-height: 590px; min-height: min(680px, calc(100svh - 100px)); }
+      .hero::before { background: linear-gradient(90deg, rgba(7,16,27,.91), rgba(7,16,27,.62)), linear-gradient(0deg, rgba(7,16,27,.25), transparent); }
+      .hero-content { padding-block: 74px 92px; }
+      .hero h1 { max-width: 580px; font-size: clamp(52px, 13vw, 76px); }
+      .hero-copy { max-width: 520px; font-size: 14px; }
+      .hero-index { right: 0; bottom: 19px; }
+      .intro-section, .services-section, .reasons-section, .process-section { padding-block: 75px; }
+      .intro-grid, .quote-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .intro-photo { min-height: 320px; margin-right: 18px; }
+      .intro-photo img { height: 320px; }
+      .photo-note { right: -18px; bottom: -16px; width: 130px; height: 92px; }
+      .photo-note strong { font-size: 23px; }
+      .section-top { display: block; margin-bottom: 33px; }
+      .section-top .section-intro { margin-top: 14px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card { min-height: 200px; padding: 21px 17px; }
+      .service-card h3 { font-size: 22px; }
+      .categories-section, .quote-section, .contact-section { padding-block: 76px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .category-card { min-height: 230px; }
+      .category-info { right: 14px; bottom: 15px; left: 14px; }
+      .category-info h3 { font-size: 23px; }
+      .reasons-grid, .process-grid { grid-template-columns: repeat(2, 1fr); gap: 27px 20px; }
+      .quote-grid { gap: 32px; }
+      .contact-grid { gap: 30px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-column:last-child { grid-column: auto; }
+    }
+    @media (max-width: 430px) {
+      .topbar p { font-size: 7px; }
+      .topbar a { font-size: 9px; }
+      .hero { min-height: 610px; }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 260px; }
+      .hero-actions .button { width: 100%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category-card { min-height: 255px; }
+      .quote-form, .contact-details { grid-template-columns: 1fr; }
+      .field-wide, .quote-form .button, .form-note, .contact-whatsapp { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-about { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p>Machinery sourcing &amp; international procurement</p>
+      <a href="tel:+2348106573763" aria-label="Call A4 Unique International at +234 810 657 3763">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3c0 1.1-.9 2-2 2C10 21 3 14 3 6c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        +234 810 657 3763
+      </a>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="A4 Unique International home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="32" cy="32" r="24.5" stroke="currentColor" stroke-width=".6" opacity=".55"/>
+          <path d="M12 14h6M46 50h6" stroke="currentColor" stroke-width="1.5"/>
+          <text x="32" y="40" fill="currentColor" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="700" letter-spacing="-2">A4</text>
+          <path d="m47 23 1.5 3.5L52 28l-3.5 1.5L47 33l-1.5-3.5L42 28l3.5-1.5L47 23Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name"><span>A4 Unique</span><span>International</span></span>
+      </a>
+      <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+        <a href="#top">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Our Services</a>
+        <a href="#categories">Machinery Categories</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button nav-cta" href="#quote">Request a Quote <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/industrial-hero.webp" alt="Precision machinery and steel components inside a modern industrial workshop" fetchpriority="high">
+      <div class="container hero-content">
+        <p class="eyebrow">Machinery sourcing · International procurement</p>
+        <h1 id="hero-title">Connecting Businesses to <span>Machinery Without Borders.</span></h1>
+        <p class="hero-copy">Your trusted partner for sourcing and procuring industrial machinery, equipment and specialised solutions from China and international markets.</p>
+        <div class="hero-actions">
+          <a class="button" href="#services">Explore Our Services <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="#quote">Request a Quote</a>
+        </div>
+        <p class="hero-location">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+          Based in Ikorodu, Lagos · Sourcing across international markets
+        </p>
+      </div>
+      <div class="container hero-index" aria-hidden="true">A4 / 01 <span>Scroll to discover</span></div>
+    </section>
+
+    <section class="intro-section" id="about">
+      <div class="container intro-grid">
+        <div class="intro-photo">
+          <img src="assets/manufacturing.webp" alt="Precision manufacturing machinery inside a bright production facility" loading="lazy">
+          <div class="photo-note"><strong>A4 / Sourcing</strong><span>Machinery for work that moves industries</span></div>
+        </div>
+        <div class="intro-copy">
+          <p class="eyebrow">About A4 Unique International</p>
+          <h2 class="section-heading">Your Partner in Global Machinery Sourcing</h2>
+          <p>A4 Unique International is a machinery sourcing and trading company dedicated to helping businesses and individuals access a wide range of machinery and equipment.</p>
+          <p>From industrial and manufacturing machinery to agricultural, construction and specialised equipment, we help clients explore suitable sourcing opportunities from China and international markets.</p>
+          <p>Our goal is to make machinery procurement more accessible, convenient and efficient.</p>
+          <a class="text-link" href="#services">Discover our services <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-top">
+          <div><p class="eyebrow">Our services</p><h2 class="section-heading">Sourcing to match your operation</h2></div>
+          <p class="section-intro">Practical sourcing support across machinery types, industries and international markets.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><span class="service-no">01</span><h3>Industrial Machinery Sourcing</h3><p>Identify and source industrial machinery for different operational needs.</p><a href="#quote">Ask about industrial machinery →</a></article>
+          <article class="service-card"><span class="service-no">02</span><h3>Agricultural Machinery</h3><p>Explore equipment options for agricultural operations and businesses.</p><a href="#quote">Ask about agricultural machinery →</a></article>
+          <article class="service-card"><span class="service-no">03</span><h3>Construction Equipment</h3><p>Find suitable machinery and equipment for construction projects.</p><a href="#quote">Ask about construction equipment →</a></article>
+          <article class="service-card"><span class="service-no">04</span><h3>Manufacturing Equipment</h3><p>Source equipment for production lines and manufacturing operations.</p><a href="#quote">Ask about manufacturing equipment →</a></article>
+          <article class="service-card"><span class="service-no">05</span><h3>International Procurement</h3><p>Explore machinery sourcing opportunities in China and international markets.</p><a href="#quote">Ask about international procurement →</a></article>
+          <article class="service-card"><span class="service-no">06</span><h3>Specialised Machinery</h3><p>Discuss sourcing options for specialised machinery and equipment.</p><a href="#quote">Ask about specialised machinery →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="section-top">
+          <div><p class="eyebrow">Machinery categories</p><h2 class="section-heading">Equipment for different industries</h2></div>
+          <p class="section-intro">Representative categories to help start a conversation. Images do not indicate current inventory.</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card"><img src="assets/industrial-hero.webp" alt="Representative industrial machinery" loading="lazy"><div class="category-info"><span>01 / 06</span><h3>Industrial Machines</h3></div></article>
+          <article class="category-card"><img src="assets/agricultural.webp" alt="Representative agricultural equipment" loading="lazy"><div class="category-info"><span>02 / 06</span><h3>Agricultural Equipment</h3></div></article>
+          <article class="category-card"><img src="assets/construction.webp" alt="Representative construction machinery" loading="lazy"><div class="category-info"><span>03 / 06</span><h3>Construction Machinery</h3></div></article>
+          <article class="category-card"><img src="assets/manufacturing.webp" alt="Representative manufacturing equipment" loading="lazy"><div class="category-info"><span>04 / 06</span><h3>Manufacturing Equipment</h3></div></article>
+          <article class="category-card"><img src="assets/processing.webp" alt="Representative processing machines" loading="lazy"><div class="category-info"><span>05 / 06</span><h3>Processing Machines</h3></div></article>
+          <article class="category-card"><img src="assets/heavy-duty.webp" alt="Representative heavy-duty machinery" loading="lazy"><div class="category-info"><span>06 / 06</span><h3>Heavy-duty Machinery</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reasons-section">
+      <div class="container">
+        <p class="eyebrow">Why A4 Unique International</p>
+        <h2 class="section-heading">Machinery sourcing, centred on your needs</h2>
+        <div class="reasons-grid">
+          <article class="reason"><span class="reason-number">01</span><h3>Diverse Machinery Sourcing</h3><p>Explore a wide range of machinery categories for different business needs.</p></article>
+          <article class="reason"><span class="reason-number">02</span><h3>International Procurement Access</h3><p>Source through opportunities in China and international markets.</p></article>
+          <article class="reason"><span class="reason-number">03</span><h3>Client-focused Approach</h3><p>Start with your requirements and discuss suitable sourcing options together.</p></article>
+          <article class="reason"><span class="reason-number">04</span><h3>Solutions Across Industries</h3><p>Consider equipment for agricultural, industrial, construction and production work.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section">
+      <div class="container">
+        <div class="section-top">
+          <div><p class="eyebrow">How it works</p><h2 class="section-heading">A clear path from need to sourcing</h2></div>
+          <p class="section-intro">Start with the equipment you need. We will discuss the next steps with you.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step"><span>01</span><h3>Tell Us What You Need</h3><p>Share your machinery requirements, intended use and quantity.</p></article>
+          <article class="process-step"><span>02</span><h3>Sourcing</h3><p>We explore suitable sourcing options from China and other markets.</p></article>
+          <article class="process-step"><span>03</span><h3>Consultation &amp; Quotation</h3><p>Review relevant information and a quotation for your requirements.</p></article>
+          <article class="process-step"><span>04</span><h3>Procurement Assistance</h3><p>Receive assistance with the procurement process agreed together.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section" id="quote">
+      <div class="container quote-grid">
+        <div class="quote-copy">
+          <p class="eyebrow">Start a conversation</p>
+          <h2 class="section-heading">Looking for the Right Machinery?</h2>
+          <p>Tell us what equipment you need and let us help you explore suitable sourcing options.</p>
+          <div class="phone-card"><span>Prefer to speak with us?</span><a href="tel:+2348106573763">+234 810 657 3763</a></div>
+        </div>
+        <div class="form-card">
+          <h3>Machinery enquiry</h3>
+          <p>Complete the form to prepare a WhatsApp message. You can review it before sending.</p>
+          <form class="quote-form" id="quote-form" novalidate>
+            <div class="field"><label for="full-name">Full name *</label><input id="full-name" name="name" type="text" autocomplete="name" placeholder="John Doe" required></div>
+            <div class="field"><label for="company">Company name</label><input id="company" name="company" type="text" autocomplete="organization" placeholder="Your company name"></div>
+            <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="example@email.com" required></div>
+            <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 801 234 5678" pattern="[+]?[0-9][0-9 .\(\)\-]{5,18}" required></div>
+            <div class="field field-wide"><label for="machinery">Machinery required *</label><input id="machinery" name="machinery" type="text" placeholder="e.g. industrial generator" required></div>
+            <div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" placeholder="1"></div>
+            <div class="field"><label for="message">Additional message</label><textarea id="message" name="message" rows="2" placeholder="Tell us about your machinery requirements..."></textarea></div>
+            <button class="button button-dark" type="submit">Prepare WhatsApp Enquiry <span class="arrow" aria-hidden="true">→</span></button>
+            <p class="form-note" id="form-status" aria-live="polite">Your details are included in a message for you to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-heading">Let’s talk machinery</h2>
+          <p class="section-intro">Get in touch to discuss equipment requirements or explore sourcing options.</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item"><span>Call us</span><a href="tel:+2348106573763">+234 810 657 3763</a></div>
+          <div class="contact-item"><span>Email</span><a href="mailto:a4uniqueintl@gmail.com">a4uniqueintl@gmail.com</a></div>
+          <div class="contact-item"><span>Visit</span><address>256 Lagos Road, Ikorodu, Lagos, Nigeria.</address></div>
+          <div class="contact-item"><span>Find us</span><a href="https://www.google.com/maps/search/?api=1&amp;query=256%20Lagos%20Road%2C%20Ikorodu%2C%20Lagos%2C%20Nigeria." target="_blank" rel="noopener noreferrer">View on Google Maps ↗</a></div>
+          <div class="contact-whatsapp"><h3>Have a machinery requirement?</h3><p>Send us a message directly on WhatsApp.</p><a class="button" href="https://wa.me/2348106573763" target="_blank" rel="noopener noreferrer">WhatsApp us <span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top" aria-label="A4 Unique International home">
+            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="32" cy="32" r="24.5" stroke="currentColor" stroke-width=".6" opacity=".55"/>
+              <path d="M12 14h6M46 50h6" stroke="currentColor" stroke-width="1.5"/>
+              <text x="32" y="40" fill="currentColor" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="700" letter-spacing="-2">A4</text>
+              <path d="m47 23 1.5 3.5L52 28l-3.5 1.5L47 33l-1.5-3.5L42 28l3.5-1.5L47 23Z" fill="currentColor"/>
+            </svg>
+            <span class="brand-name"><span>A4 Unique</span><span>International</span></span>
+          </a>
+          <p>Machinery sourcing and procurement from China and international markets, based in Lagos, Nigeria.</p>
+        </div>
+        <div class="footer-column"><h3>Explore</h3><a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#categories">Machinery Categories</a><a href="#contact">Contact</a></div>
+        <div class="footer-column"><h3>Services</h3><a href="#services">Industrial Machinery</a><a href="#services">Agricultural Machinery</a><a href="#services">Construction Equipment</a><a href="#services">Manufacturing Equipment</a><a href="#services">International procurement</a><a href="#services">Specialised machinery</a></div>
+        <div class="footer-column"><h3>Get in touch</h3><a href="tel:+2348106573763">+234 810 657 3763</a><a href="mailto:a4uniqueintl@gmail.com">a4uniqueintl@gmail.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=256%20Lagos%20Road%2C%20Ikorodu%2C%20Lagos%2C%20Nigeria." target="_blank" rel="noopener noreferrer">256 Lagos Road, Ikorodu, Lagos</a><a href="https://wa.me/2348106573763" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+      </div>
+      <div class="footer-bottom"><p>© <span id="year"></span> A4 Unique International. All rights reserved.</p><a class="back-top" href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#site-navigation");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+      }
+    });
+
+    const quoteForm = document.querySelector("#quote-form");
+    const submitButton = quoteForm.querySelector('button[type="submit"]');
+    const formStatus = document.querySelector("#form-status");
+    const nameInput = quoteForm.querySelector("#full-name");
+    const emailInput = quoteForm.querySelector("#email");
+    const phoneInput = quoteForm.querySelector("#phone");
+    const machineryInput = quoteForm.querySelector("#machinery");
+    const quantityInput = quoteForm.querySelector("#quantity");
+    const validationRules = [
+      [nameInput, () => nameInput.value.trim() ? "" : "Please enter your full name."],
+      [emailInput, () => {
+        if (!emailInput.value.trim()) return "Please enter your email address.";
+        return emailInput.validity.typeMismatch ? "Enter a valid email address, such as name@example.com." : "";
+      }],
+      [phoneInput, () => {
+        const phone = phoneInput.value.trim();
+        if (!phone) return "Please enter your phone number.";
+        const digits = phone.replace(/\D/g, "");
+        const validFormat = /^\+?[0-9][0-9 ().-]*$/.test(phone);
+        return validFormat && digits.length >= 7 && digits.length <= 15
+          ? ""
+          : "Enter a valid phone number using 7–15 digits.";
+      }],
+      [machineryInput, () => machineryInput.value.trim() ? "" : "Please describe the machinery you need."],
+      [quantityInput, () => {
+        if (!quantityInput.value.trim() && !quantityInput.validity.badInput) return "";
+        const quantity = quantityInput.valueAsNumber;
+        return Number.isInteger(quantity) && quantity > 0
+          ? ""
+          : "Enter a whole-number quantity greater than zero.";
+      }]
+    ];
+
+    const validateField = ([field, getMessage]) => field.setCustomValidity(getMessage());
+    validationRules.forEach(([field]) => {
+      field.addEventListener("input", () => {
+        const rule = validationRules.find(([ruleField]) => ruleField === field);
+        validateField(rule);
+      });
+    });
+
+    let isPreparingEnquiry = false;
+    quoteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (isPreparingEnquiry) return;
+      validationRules.forEach(validateField);
+      if (!quoteForm.reportValidity()) return;
+
+      isPreparingEnquiry = true;
+      submitButton.disabled = true;
+      const form = new FormData(quoteForm);
+      const labels = [
+        ["Full name", "name"],
+        ["Company", "company"],
+        ["Email", "email"],
+        ["Phone", "phone"],
+        ["Machinery required", "machinery"],
+        ["Quantity", "quantity"],
+        ["Additional message", "message"]
+      ];
+      const message = labels
+        .map(([label, key]) => [label, String(form.get(key) || "").trim()])
+        .filter(([, value]) => value)
+        .map(([label, value]) => `${label}: ${value}`)
+        .join("\n");
+      const whatsappUrl = `https://wa.me/2348106573763?text=${encodeURIComponent(`Hello A4 Unique International,\n\nI'd like to enquire about machinery sourcing.\n\n${message}`)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      formStatus.textContent = "WhatsApp is opening with your enquiry. Please review it before sending.";
+      window.setTimeout(() => {
+        isPreparingEnquiry = false;
+        submitButton.disabled = false;
+      }, 1500);
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
