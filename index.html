@@ -58,7 +58,7 @@
     .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(16,28,41,.07); background: rgba(255,255,255,.97); backdrop-filter: blur(14px); }
     .nav-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 30px; }
     .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; }
-    .brand-mark { width: 43px; height: 43px; color: #a98d5d; }
+    .brand-mark { width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; }
     .brand-name { display: flex; flex-direction: column; color: var(--navy); font-size: 12px; font-weight: 700; letter-spacing: .055em; line-height: 1.2; text-transform: uppercase; }
     .brand-name span:last-child { margin-top: 3px; font-size: 9px; font-weight: 500; letter-spacing: .12em; }
     .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-left: auto; }
@@ -79,8 +79,10 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-location { display: flex; align-items: center; gap: 9px; margin: 25px 0 0; color: rgba(255,255,255,.77); font-size: 12px; }
     .hero-location svg { flex: 0 0 auto; width: 16px; color: var(--gold-light); }
-    .hero-index { position: absolute; z-index: 2; right: 0; bottom: 30px; display: flex; align-items: center; gap: 16px; color: rgba(255,255,255,.75); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; writing-mode: vertical-rl; pointer-events: none; }
-    .hero-index::before { width: 1px; height: 45px; background: var(--gold); content: ""; }
+    .scroll-cue { position: absolute; z-index: 3; bottom: 22px; left: 50%; display: grid; width: 34px; height: 34px; place-items: center; transform: translateX(-50%); color: rgba(255,255,255,.72); transition: color .2s ease; }
+    .scroll-cue:hover { color: var(--gold-light); }
+    .scroll-cue:focus-visible { outline: 1px solid var(--gold-light); outline-offset: 2px; }
+    .scroll-cue svg { width: 20px; height: 20px; }
 
     .intro-section { padding-block: 105px; background: var(--paper); }
     .intro-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9%; }
@@ -167,7 +169,7 @@
     .site-footer { padding-block: 58px 22px; background: var(--navy-deep); color: rgba(255,255,255,.73); }
     .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr 1.3fr; gap: 36px; }
     .site-footer .brand-name { color: var(--white); }
-    .site-footer .brand-mark { color: var(--gold-light); }
+    .site-footer .brand-mark { filter: brightness(0) invert(1); }
     .footer-about p { max-width: 280px; margin: 17px 0 0; font-size: 11px; }
     .footer-column h3 { margin: 3px 0 14px; color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .footer-column a { display: block; width: fit-content; margin: 8px 0; font-size: 11px; }
@@ -194,7 +196,7 @@
       .topbar { font-size: 8px; }
       .topbar a { gap: 5px; font-size: 10px; }
       .nav-inner { min-height: 68px; }
-      .brand-mark { width: 39px; height: 39px; }
+      .brand-mark { width: 46px; height: 46px; }
       .menu-toggle { display: inline-flex; margin-left: auto; }
       .nav-cta { display: none; }
       .nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 19px 15px; border-top: 1px solid var(--line); background: #fff; box-shadow: 0 12px 18px rgba(16,28,41,.08); }
@@ -205,7 +207,7 @@
       .hero-content { padding-block: 74px 92px; }
       .hero h1 { max-width: 580px; font-size: clamp(52px, 13vw, 76px); }
       .hero-copy { max-width: 520px; font-size: 14px; }
-      .hero-index { right: 0; bottom: 19px; }
+      .scroll-cue { bottom: 12px; }
       .intro-section, .services-section, .reasons-section, .process-section { padding-block: 75px; }
       .intro-grid, .quote-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
       .intro-photo { min-height: 320px; margin-right: 18px; }
@@ -262,13 +264,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="A4 Unique International home">
-        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.6"/>
-          <circle cx="32" cy="32" r="24.5" stroke="currentColor" stroke-width=".6" opacity=".55"/>
-          <path d="M12 14h6M46 50h6" stroke="currentColor" stroke-width="1.5"/>
-          <text x="32" y="40" fill="currentColor" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="700" letter-spacing="-2">A4</text>
-          <path d="m47 23 1.5 3.5L52 28l-3.5 1.5L47 33l-1.5-3.5L42 28l3.5-1.5L47 23Z" fill="currentColor"/>
-        </svg>
+        <img class="brand-mark" src="assets/a4-unique-emblem.png" alt="">
         <span class="brand-name"><span>A4 Unique</span><span>International</span></span>
       </a>
       <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
@@ -301,7 +297,9 @@
           Based in Ikorodu, Lagos · Sourcing across international markets
         </p>
       </div>
-      <div class="container hero-index" aria-hidden="true">A4 / 01 <span>Scroll to discover</span></div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll down to learn about A4 Unique International">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </section>
 
     <section class="intro-section" id="about">
@@ -432,13 +430,7 @@
       <div class="footer-grid">
         <div class="footer-about">
           <a class="brand" href="#top" aria-label="A4 Unique International home">
-            <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.6"/>
-              <circle cx="32" cy="32" r="24.5" stroke="currentColor" stroke-width=".6" opacity=".55"/>
-              <path d="M12 14h6M46 50h6" stroke="currentColor" stroke-width="1.5"/>
-              <text x="32" y="40" fill="currentColor" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="700" letter-spacing="-2">A4</text>
-              <path d="m47 23 1.5 3.5L52 28l-3.5 1.5L47 33l-1.5-3.5L42 28l3.5-1.5L47 23Z" fill="currentColor"/>
-            </svg>
+            <img class="brand-mark" src="assets/a4-unique-emblem.png" alt="">
             <span class="brand-name"><span>A4 Unique</span><span>International</span></span>
           </a>
           <p>Machinery sourcing and procurement from China and international markets, based in Lagos, Nigeria.</p>
